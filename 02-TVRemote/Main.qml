@@ -358,17 +358,17 @@ Window {
             }
 
             ScreenText {
-                id: channelNumber
-                text: "Channel 00" // tvControl.channelNumberString
+                id: channelNumber1
+                text: tvControl.channelNumberString
                 font.bold: true
                 anchors.top: parent.top
             }
 
             ScreenText {
-                id: channelName
-                text: "channelName" //tvControl.channelName
+                id: channelName1
+                text: tvControl.channelName
                 font.pointSize: 12
-                anchors.top: channelNumber.bottom
+                anchors.top: channelNumber1.bottom
             }
 
         }
