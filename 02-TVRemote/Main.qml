@@ -131,6 +131,9 @@ Window {
     component CircleButton: Button {
         id: circleButton
 
+        property string imageName: ""
+        property alias imageHeight: image.height
+
         // CircleButton:
         // A circular Button for convenience
 
@@ -147,6 +150,14 @@ Window {
                         Math.pow(clickPoint.y - circleButton.radius, 2))
                         < Math.pow(circleButton.radius, 2)
             }
+        }
+
+        Image {
+            id: image
+            height: 25 // consistent size of icons
+            anchors.centerIn: parent
+            source: Qt.resolvedUrl("images/" + imageName + ".svg")
+            fillMode: Image.PreserveAspectFit
         }
     }
 
@@ -433,5 +444,55 @@ Window {
             anchors.left: castButton.right
             onClicked: tvControl.muted = !tvControl.muted
         }
+    }
+
+    Rectangle {
+        id: centerPad
+
+        height: 200
+        width: 200
+        anchors.top: buttonRow.bottom
+        anchors.topMargin: 5
+        anchors.horizontalCenter: parent.horizontalCenter
+
+        color: "transparent"
+
+        CircleButton {
+            id: rewindButton
+            width: 50
+            anchors.left: parent.left
+            anchors.verticalCenter: parent.verticalCenter
+            imageName: "fast_rewind"
+        }
+        CircleButton {
+            id: fastForwardButton
+            width: 50
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            imageName: "fast_forward"
+        }
+        CircleButton {
+            id: settingsButton
+            width: 50
+            anchors.top: parent.top
+            anchors.horizontalCenter: parent.horizontalCenter
+            imageName: "settings"
+        }
+        CircleButton {
+            id: playPauseButton
+            width: 50
+            anchors.bottom: parent.bottom
+            anchors.horizontalCenter: parent.horizontalCenter
+            imageName: "play_pause"
+        }
+
+        CircleButton {
+            id: voiceControlButton
+            width: 100
+            anchors.centerIn: parent
+            imageName: "mic_white"
+            imageHeight: 50
+        }
+
     }
 }
