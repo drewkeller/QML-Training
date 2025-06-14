@@ -131,7 +131,7 @@ Window {
     component ButtonImage: Image {
         id: buttonImage
 
-        property string imageName: "plus"
+        required property string imageName
         property int imageSize: 25
 
         anchors.centerIn: parent
@@ -170,6 +170,65 @@ Window {
         }
     }
 
+    component UpDownButton: DoubleBorderGradient {
+        id: upDownButton
+
+        signal upClicked
+        signal downClicked
+
+        readonly property alias upPressed: upMouseArea.pressed
+        readonly property alias downPressed: downMouseArea.pressed
+
+        property int imageSize: 25
+        property alias upImageName: upButtonImage.imageName
+        property alias downImageName: downButtonImage.imageName
+
+        height: parent.height
+        width: 50
+        radius: width / 2
+
+        color: upPressed || downPressed ? window.themeColor : window.themeColor.darker()
+        color2: upPressed || downPressed ? window.themeColor.darker() : window.themeColor
+
+        MouseArea {
+            id: upMouseArea
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.verticalCenter
+            onClicked: upDownButton.upClicked()
+        }
+
+        MouseArea {
+            id: downMouseArea
+            anchors.top: parent.verticalCenter
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            onClicked: upDownButton.downClicked()
+        }
+
+        ButtonImage {
+            id: upButtonImage
+            anchors {
+                centerIn: undefined
+                top: parent.top
+                topMargin: radius - imageSize / 2
+                horizontalCenter: parent.horizontalCenter
+            }
+        }
+
+        ButtonImage {
+            id: downButtonImage
+            anchors {
+                centerIn: undefined
+                bottom: parent.bottom
+                bottomMargin: radius - imageSize / 2
+                horizontalCenter: parent.horizontalCenter
+            }
+        }
+    }
+
     FontLoader {
         id: screenFont
         source: "fonts/Silkscreen/Silkscreen-Regular.ttf"
@@ -205,11 +264,11 @@ Window {
         }
 
         function incrementChannel() {
-            channelNumber = Math.min(channelNames.length - 1, channelNumber + 1)
+            channelNumber = channelNumber == channelNames.length - 1 ? 0 : ++channelNumber;
         }
 
         function decrementChannel() {
-            channelNumber = Math.max(0, channelNumber - 1)
+            channelNumber = channelNumber == 0 ? channelNames.length - 1 : --channelNumber;
         }
 
         property list<string> channelNames: [
@@ -482,5 +541,38 @@ Window {
             imageSize: 50
         }
 
+    }
+
+    Rectangle {
+        id: upDownButtonArea
+
+        height: 200
+        width: 150
+        anchors.top: centerPad.bottom
+        anchors.topMargin: 20
+        anchors.horizontalCenter: parent.horizontalCenter
+        color: "transparent"
+
+        UpDownButton {
+            id: channelUpDownButton
+            upImageName: "plus"
+            downImageName: "minus"
+            anchors.top: parent.top
+            anchors.left: parent.left
+
+            onUpClicked: tvControl.incrementChannel()
+            onDownClicked: tvControl.decrementChannel()
+        }
+
+        UpDownButton {
+            id: volumeUpDownButton
+            upImageName: "volume_up"
+            downImageName: "volume_down"
+            anchors.top: parent.top
+            anchors.right: parent.right
+
+            onUpClicked: tvControl.incrementVolume()
+            onDownClicked: tvControl.decrementVolume()
+        }
     }
 }
