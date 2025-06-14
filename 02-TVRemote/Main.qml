@@ -324,14 +324,14 @@ Window {
             }
 
             ScreenIcon {
-                id: volumeImage
+                id: muteIcon
                 anchors.right: volumeContainer.left
-                source: Qt.resolvedUrl("images/speaker.svg")
+                source: Qt.resolvedUrl(tvControl.muted ? "images/speaker_muted.svg" : "images/speaker.svg")
                 //mipmap: true
                 //visible: false
             }
             // MultiEffect {
-            //     source: volumeImage
+            //     source: muteIcon
             //     anchors.fill: parent
             //     colorization: 1
             //     brightness: 1
@@ -343,18 +343,21 @@ Window {
                 anchors.left: parent.left
                 anchors.leftMargin: -5
                 source: Qt.resolvedUrl("images/closed_caption.svg")
+                visible: tvControl.closedCaptionsEnabled
             }
 
             ScreenIcon {
                 id: hdrIcon
                 anchors.left: ccIcon.right
                 source: Qt.resolvedUrl("images/hdr_on.svg")
+                visible: tvControl.hdrEnabled
             }
 
             ScreenIcon {
                 id: castIcon
                 anchors.left: hdrIcon.right
                 source: Qt.resolvedUrl("images/cast_connected.svg")
+                visible: tvControl.castConnected
             }
 
             ScreenText {
@@ -375,4 +378,60 @@ Window {
 
     }
 
+    Rectangle {
+        id: buttonRow
+
+        width: screen.width
+        height: 75
+        anchors.top: screen.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        color: "transparent"
+
+        component ButtonRowButton: Button {
+            property string imageName: ""
+            readonly property int padding: 10
+
+            width: (screen.width - (padding * 3)) / 4
+            height: width * 0.85
+            radius: height / 2
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.leftMargin: padding
+
+            Image {
+                source: Qt.resolvedUrl("images/" + imageName +"_white.svg")
+                height: parent.height * 0.70
+                anchors.centerIn: parent
+                fillMode: Image.PreserveAspectFit
+            }
+
+            BorderGradient {
+            }
+        }
+
+        ButtonRowButton {
+            id: ccButton
+            imageName: "closed_caption"
+            anchors.left: parent.left
+            anchors.leftMargin: 0
+            onClicked: tvControl.closedCaptionsEnabled = !tvControl.closedCaptionsEnabled
+        }
+        ButtonRowButton {
+            id: hdrButton
+            imageName: "hdr_on"
+            anchors.left: ccButton.right
+            onClicked: tvControl.hdrEnabled = !tvControl.hdrEnabled
+        }
+        ButtonRowButton {
+            id: castButton
+            imageName: "cast"
+            anchors.left: hdrButton.right
+            onClicked: tvControl.castConnected = !tvControl.castConnected
+        }
+        ButtonRowButton {
+            id: muteButton
+            imageName: "speaker_muted"
+            anchors.left: castButton.right
+            onClicked: tvControl.muted = !tvControl.muted
+        }
+    }
 }
