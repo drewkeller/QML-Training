@@ -128,11 +128,24 @@ Window {
         }
     }
 
+    component ButtonImage: Image {
+        id: buttonImage
+
+        property string imageName: "plus"
+        property int imageSize: 25
+
+        anchors.centerIn: parent
+        width:  imageSize
+        height: imageSize
+        source: Qt.resolvedUrl("images/" + imageName + ".svg")
+        fillMode: Image.PreserveAspectFit
+    }
+
     component CircleButton: Button {
         id: circleButton
 
-        property string imageName: ""
-        property alias imageHeight: image.height
+        property alias imageName: circleButtonImage.imageName
+        property alias imageSize: circleButtonImage.imageSize
 
         // CircleButton:
         // A circular Button for convenience
@@ -152,27 +165,9 @@ Window {
             }
         }
 
-        Image {
-            id: image
-            height: 25 // consistent size of icons
-            anchors.centerIn: parent
-            source: Qt.resolvedUrl("images/" + imageName + ".svg")
-            fillMode: Image.PreserveAspectFit
+        ButtonImage {
+            id: circleButtonImage
         }
-    }
-
-    component ButtonImage: Image {
-        id: buttonImage
-
-        Loader {
-            id: buttonImageLoader
-        }
-
-        property alias button: buttonImageLoader.sourceComponent
-        anchors.centerIn: button
-        width:  button.width
-        height: button.height
-        fillMode: Image.PreserveAspectFit
     }
 
     FontLoader {
@@ -240,6 +235,7 @@ Window {
     // we add a power button.
     CircleButton {
         id: powerButton
+        imageName: "power"
 
         anchors {
             top: parent.top
@@ -252,14 +248,6 @@ Window {
         color: "darkred"
 
         onClicked: window.close()
-
-        Image {
-            anchors.centerIn: parent
-            width: 20
-            height: 20
-            source: Qt.resolvedUrl("images/power.svg")
-            fillMode: Image.PreserveAspectFit
-        }
     }
 
     Rectangle {
@@ -491,7 +479,7 @@ Window {
             width: 100
             anchors.centerIn: parent
             imageName: "mic_white"
-            imageHeight: 50
+            imageSize: 50
         }
 
     }
