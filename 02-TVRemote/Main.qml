@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 // from inside any component declarations in this file
 
 import QtQuick
+import QtQuick.Effects
 
 Window {
     id: window
@@ -149,6 +150,25 @@ Window {
         }
     }
 
+    component ButtonImage: Image {
+        id: buttonImage
+
+        Loader {
+            id: buttonImageLoader
+        }
+
+        property alias button: buttonImageLoader.sourceComponent
+        anchors.centerIn: button
+        width:  button.width
+        height: button.height
+        fillMode: Image.PreserveAspectFit
+    }
+
+    FontLoader {
+        id: screenFont
+        source: "fonts/Silkscreen/Silkscreen-Regular.ttf"
+    }
+
     QtObject {
         id: tvControl
 
@@ -158,6 +178,7 @@ Window {
         // There are even 5 channels with sample channelNames.
 
         property int channelNumber: 0
+        readonly property string channelNumberString: `Channel ${channelNumber.toString().padStart(2,"0")}`
         readonly property string channelName: channelNames[channelNumber]
 
         // TV Features
@@ -220,5 +241,138 @@ Window {
         color: "darkred"
 
         onClicked: window.close()
+
+        Image {
+            anchors.centerIn: parent
+            width: 20
+            height: 20
+            source: Qt.resolvedUrl("images/power.svg")
+            fillMode: Image.PreserveAspectFit
+        }
     }
+
+    Rectangle {
+        id: screen
+
+        readonly property color itemColor: "black" // "#516620"
+
+        height: 120
+        width: 200
+        anchors {
+            horizontalCenter: parent.horizontalCenter
+            top: parent.top
+            topMargin: 80
+        }
+        radius: 10
+
+        DoubleBorderGradient {
+            color: "#7C9545"
+            color2: "#81A62E"
+            anchors.fill: parent
+            innerMargin: 2
+            radius: 8
+        }
+
+        // container for items on the screen
+        Item {
+            anchors {
+                fill: parent
+                margins: 10
+            }
+
+            // Reducing opacity makes black items appear more realistive of an LCD.
+            // Setting color on each item directly would also work except for the images.
+            // Images could be recolored using MultiEffect (see below), but for simplicity,
+            // I'll just use opacity.
+            // https://stackoverflow.com/questions/70809206/color-overlay-an-image-in-qml-qt6
+            opacity: 0.35
+
+            component ScreenText: Text {
+                color: screen.itemColor
+                font.family: screenFont.font.family
+                font.pointSize: 16
+                font.capitalization: "AllUppercase"
+                anchors.left: parent.left
+                anchors.right: volumeContainer.left
+            }
+
+            component ScreenIcon: Image {
+                height: 40
+                width: 40
+                anchors.bottomMargin: -5
+                anchors.bottom: parent.bottom
+            }
+
+            Rectangle {
+                id: volumeContainer
+                width: 15
+                height: parent.height
+                anchors.right: parent.right
+                border.color: screen.itemColor
+                border.width: 2
+                color: "transparent"
+
+                Rectangle {
+                    id: volumeBar
+                    width: parent.width - (2 * parent.border.width)
+                    height: (parent.height - (2 * parent.border.width)) * tvControl.volume
+                    color: screen.itemColor
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.bottom: parent.bottom
+                    anchors.bottomMargin: parent.border.width
+                }
+            }
+
+            ScreenIcon {
+                id: volumeImage
+                anchors.right: volumeContainer.left
+                source: Qt.resolvedUrl("images/speaker.svg")
+                //mipmap: true
+                //visible: false
+            }
+            // MultiEffect {
+            //     source: volumeImage
+            //     anchors.fill: parent
+            //     colorization: 1
+            //     brightness: 1
+            //     colorizationColor: screen.itemColor
+            // }
+
+            ScreenIcon {
+                id: ccIcon
+                anchors.left: parent.left
+                anchors.leftMargin: -5
+                source: Qt.resolvedUrl("images/closed_caption.svg")
+            }
+
+            ScreenIcon {
+                id: hdrIcon
+                anchors.left: ccIcon.right
+                source: Qt.resolvedUrl("images/hdr_on.svg")
+            }
+
+            ScreenIcon {
+                id: castIcon
+                anchors.left: hdrIcon.right
+                source: Qt.resolvedUrl("images/cast_connected.svg")
+            }
+
+            ScreenText {
+                id: channelNumber
+                text: "Channel 00" // tvControl.channelNumberString
+                font.bold: true
+                anchors.top: parent.top
+            }
+
+            ScreenText {
+                id: channelName
+                text: "channelName" //tvControl.channelName
+                font.pointSize: 12
+                anchors.top: channelNumber.bottom
+            }
+
+        }
+
+    }
+
 }
