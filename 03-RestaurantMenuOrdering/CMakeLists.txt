@@ -18,6 +18,7 @@ qt_add_qml_module(appIntroToQtQuickControls
     QML_FILES
         Main.qml
     RESOURCES
+    QML_FILES MenuSection.qml
     # TODO: add the resources you want to use
     # some are provided already in the images and fonts folders
 )
