@@ -16,7 +16,7 @@ Page {
             var item = lineItems.children[i];
             total += item.subTotal;
         }
-        console.log("Updated subtotal for " + sectionName + ": " + total);
+        //console.log("Updated subtotal for " + sectionName + ": " + total);
         return total;
     }
 

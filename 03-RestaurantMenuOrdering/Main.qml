@@ -84,7 +84,11 @@ ApplicationWindow {
     }
 
     Pane {
-        id: menuPane
+        id: menu
+
+        readonly property real orderSubTotal: appetizersSection.subTotal + meatSection.subTotal + sidesSection.subTotal
+        readonly property real tipAmount: orderSubTotal * (tipDial.value / 100)
+        readonly property real orderTotal: orderSubTotal + tipAmount
 
         anchors.fill: parent
         padding: 10
@@ -183,7 +187,8 @@ ApplicationWindow {
                         ]
                     }
 
-                    // filler
+                    // filler - this is kind of lame, but it's the easiest way unless the layout has an option to
+                    // align things to the top?
                     Rectangle {
                         Layout.fillHeight: true
                     }
@@ -231,6 +236,46 @@ ApplicationWindow {
                         id: optionsSection
                         sectionName: qsTr("Options")
                         Layout.fillWidth: true
+
+                        ColumnLayout {
+
+                            Label {
+                                text: qsTr("Select a tip amount")
+                                topPadding: 20
+                                Layout.fillWidth: true
+                            }
+
+                            Dial {
+                                id: tipDial
+                                from: 0
+                                to: 30
+                                Layout.alignment: Qt.AlignHCenter
+                                enabled: menu.orderSubTotal > 0
+
+                                ColumnLayout {
+                                    anchors.centerIn: parent
+
+                                    Label {
+                                        text: "$ " + menu.tipAmount.toFixed(2)
+                                        horizontalAlignment: Text.AlignHCenter
+                                        Layout.fillWidth: true
+                                        Layout.fillHeight: true
+                                    }
+
+                                    Label {
+                                        text: tipDial.value.toFixed(0) + "%"
+                                        horizontalAlignment: Text.AlignHCenter
+                                        Layout.fillWidth: true
+                                        Layout.fillHeight: true
+                                    }
+                                }
+                            }
+
+                            Rectangle {
+                                Layout.fillHeight: true
+                            }
+                        }
+
                     }
 
                     // filler
@@ -240,7 +285,100 @@ ApplicationWindow {
                 }
             }
 
+        }
+    }
 
+    Pane {
+        id: contentBlocker
+        visible: false
+        anchors.fill: parent
+
+        background: Rectangle {
+            opacity: 0.25
+        }
+
+        Image {
+            anchors.fill: parent
+            source: Qt.resolvedUrl("images/smoke.jpg")
+            fillMode: Image.PreserveAspectCrop
+            opacity: 0.25
+        }
+    }
+
+    // This order processing was mostly copied from the solution
+
+    Pane {
+        id: orderProcessing
+
+        visible: false
+        anchors.centerIn: parent
+        width: window.width / 2
+        height: window.height / 3
+
+        background: Rectangle {
+            color: palette.window
+            border.color: palette.windowText
+        }
+
+        ColumnLayout {
+            anchors.centerIn: parent
+
+            Label {
+                id: orderStatus
+                text: qsTr("Processing Your Order")
+                Layout.alignment: Qt.AlignHCenter
+            }
+
+            Label {
+                text: "$ " + menu.orderTotal.toFixed(2);
+                Layout.alignment: Qt.AlignHCenter
+            }
+
+            BusyIndicator {
+                running: visible
+                Layout.alignment: Qt.AlignHCenter
+            }
+        }
+    }
+
+    Pane {
+        id: orderProcessed
+
+        visible: false
+        anchors.centerIn: parent
+        width: window.width / 2
+        height: window.height / 3
+
+        background: Rectangle {
+            color: palette.window
+            border.color: palette.windowText
+        }
+
+        Label {
+            text: qsTr("All done!\nThank you for your order!")
+            anchors.centerIn: parent
+        }
+
+        TapHandler {
+            onTapped: {
+                orderProcessed.visible = false;
+                contentBlocker.visible = false;
+            }
+        }
+    }
+
+    Timer {
+        id: orderProcessingTimer
+        interval: 2000
+        repeat: false
+        onRunningChanged: if(running) {
+                              contentBlocker.visible = true;
+                              orderProcessing.visible = true
+                          }
+
+        onTriggered: {
+            orderProcessing.visible = false
+            orderProcessed.visible = true
         }
     }
 
@@ -271,7 +409,7 @@ ApplicationWindow {
                 }
                 Label {
                     id: totalText
-                    text: "$ " + (appetizersSection.subTotal + meatSection.subTotal + sidesSection.subTotal).toFixed(2)
+                    text: "$ " + menu.orderTotal.toFixed(2)
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     background: null
@@ -282,6 +420,8 @@ ApplicationWindow {
                 id: orderButton
                 text: "Place Order"
                 Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
+                enabled: menu.orderTotal > 0 && !orderProcessingTimer.running && !contentBlocker.visible
+                onClicked: orderProcessingTimer.restart()
             }
         }
     }
