@@ -24,18 +24,42 @@ ApplicationWindow {
           RowLayout and ColumnLayout from the Qt Quick Layouts module.
     */
 
-    width: 480
-    height: 640
+    width: 640
+    height: 800
     visible: true
     title: qsTr("The Smokehouse")
 
-    //color: "black"
+    FontLoader {
+        id: ryeFont
+        source: Qt.resolvedUrl("fonts/Rye/Rye-Regular.ttf")
+    }
+
+    FontLoader {
+        id: robotoFont
+        source: Qt.resolvedUrl("fonts/RobotoSlab/RobotoSlab-Regular.ttf")
+    }
+
+    Palette {
+        id: westernPalette
+        // color names from https://coolors.co/f5f1b8-3e4224-ffbe5c-4c2719
+        dark: "#4C2719"  // Caput mortum
+        accent: "#3E4224" // Drab dark brown
+        midlight: "#FFBE5C" // Hunyadi yellow
+        mid: "#663C00" // Sepia
+        window: "#FFD699" // Sunset
+        windowText: "#4c2719" // Caput mortum
+    }
+
+    font.family: robotoFont.font.family
+    font.pixelSize: 14
+    palette: westernPalette
 
     header: Pane {
         padding: 10
 
         Label {
             text: qsTr("The Smokehouse Menu")
+            font.family: ryeFont.font.family
             font.pixelSize: 24
             font.bold: true
             anchors.centerIn: parent
@@ -43,71 +67,88 @@ ApplicationWindow {
     }
 
     Pane {
+        id: menuPane
 
         anchors.fill: parent
         padding: 10
 
         background: Rectangle {
-            color: "gray"
+            color: westernPalette.midlight
         }
 
-        Pane {
-            id: column1
-            anchors {
-                top: parent.top
-                left: parent.left
-                right: parent.horizontalCenter
-                bottom: parent.bottom
-            }
-            background: Rectangle {
-                color: "green"
-            }
+        RowLayout {
+            anchors.fill: parent
+            spacing: 10
 
-            ColumnLayout {
+            Pane {
+                id: column1
+                implicitWidth: window / 2
+                Layout.fillHeight: true
+                //Layout.alignment: Qt.AlignTop | Qt.AlignHCenter
 
-                anchors.fill: parent
+                ColumnLayout {
+                    anchors.fill: parent
 
-                MenuSection {
-                    id: appetizersSection
-                    sectionName: qsTr("Appetizers")
-                    Layout.fillHeight: true
-                    Layout.fillWidth: true
+                    MenuSection {
+                        id: appetizersSection
+                        sectionName: qsTr("Appetizers")
+                        Layout.fillHeight: true
+                    }
+
+                    MenuSection {
+                        id: meatSection
+                        sectionName: qsTr("Meats")
+                        Layout.fillHeight: true
+                    }
                 }
+            }
 
-                MenuSection {
-                    id: meatSection
-                    sectionName: qsTr("Meats")
-                    Layout.fillHeight: true
-                    Layout.fillWidth: true
+            Pane {
+                Layout.fillHeight: true
+                implicitWidth: window / 2
+
+                ColumnLayout {
+                    anchors.fill: parent
+                    spacing: 10
+
+                    MenuSection {
+                        id: sidesSection
+                        sectionName: qsTr("Sides")
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+
+                        lineItems: [
+                            LineItem {
+                                text: "Potato Salad"
+                                price: 5.00
+                                background: Rectangle {
+                                    color: "green"
+                                }
+                                Layout.fillWidth: true
+                                Layout.alignment: Qt.AlignTop | Qt.AlignHCenter
+                            }
+                        ]
+                        // LineItem {
+                        //     text: "Potato Salad"
+                        //     price: 5.00
+                        //     Layout.alignment: Qt.AlignTop | Qt.AlignHCenter
+                        //     Layout.fillWidth: true
+                        //     Layout.fillHeight: true
+                        // }
+                    }
+
+                    MenuSection {
+                        id: optionsSection
+                        sectionName: qsTr("Options")
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                    }
+
                 }
-            } // ColumnLayout
+            }
+
+
         }
-
-        Pane {
-
-            anchors {
-                top: parent.top
-                left: parent.horizontalCenter
-                right: parent.right
-                bottom: parent.bottom
-            }
-            background: Rectangle {
-                color: "blue"
-            }
-
-            ColumnLayout {
-                anchors.fill: parent
-
-                MenuSection {
-                    id: sidesSection
-                    sectionName: qsTr("Sides")
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                }
-            }
-        }
-
-
     }
 
     footer: Pane {
@@ -119,26 +160,28 @@ ApplicationWindow {
             anchors.fill: parent
 
             Pane {
-                font.pixelSize: 14
+                font.pixelSize: 20
                 Layout.fillHeight: true
                 Layout.fillWidth: true
-                //Layout.alignment: Qt.LeftEdge | Qt.TopEdge
+
                 Label {
                     id: totalLabel
                     text: "Total: "
                     anchors.left: parent.left
+                    anchors.verticalCenter: parent.verticalCenter
                 }
                 Label {
                     id: totalText
                     text: "$TODO"
                     anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
                 }
             }
 
             Button {
                 id: orderButton
                 text: "Place Order"
-                anchors.right: parent.right
+                Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
             }
         }
     }
