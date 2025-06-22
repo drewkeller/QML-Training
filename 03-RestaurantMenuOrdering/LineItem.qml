@@ -7,6 +7,9 @@ Page {
 
     property string text;
     property real price;
+    property bool isFiller: false;
+    property real subTotal;
+
     background: null
 
     RowLayout {
@@ -33,6 +36,7 @@ Page {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillWidth: true
                 background: null
+                visible: !isFiller
             }
         }
 
@@ -40,6 +44,10 @@ Page {
             id: quantity
             Layout.fillHeight: true
             visible: !isFiller
+
+            onValueChanged: {
+                subTotal = quantity.value * price
+            }
         }
     }
 }

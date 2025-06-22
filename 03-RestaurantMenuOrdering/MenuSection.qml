@@ -8,6 +8,17 @@ Page {
     property string sectionName;
     property real price;
     default property alias lineItems: lineItems.data
+    property real subTotal: updateSubtotal()
+
+    function updateSubtotal () {
+        var total = 0;
+        for(var i = 0; i < lineItems.children.length; i++) {
+            var item = lineItems.children[i];
+            total += item.subTotal;
+        }
+        console.log("Updated subtotal for " + sectionName + ": " + total);
+        return total;
+    }
 
     // Maybe there is a way to get this from the window without assigning to each section?
     FontLoader {
@@ -46,5 +57,6 @@ Page {
             topMargin: 10
         }
 
+        onChildrenChanged: updateSubtotal()
     }
 }

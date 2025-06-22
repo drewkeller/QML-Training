@@ -271,7 +271,7 @@ ApplicationWindow {
                 }
                 Label {
                     id: totalText
-                    text: "$TODO"
+                    text: "$ " + (appetizersSection.subTotal + meatSection.subTotal + sidesSection.subTotal).toFixed(2)
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     background: null
