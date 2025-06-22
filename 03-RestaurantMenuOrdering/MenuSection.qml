@@ -1,0 +1,47 @@
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+
+Page {
+    id: section
+
+    property string sectionName;
+    property real price;
+    default property alias lineItems: lineItems.data
+
+    // Maybe there is a way to get this from the window without assigning to each section?
+    FontLoader {
+        id: ryeFont
+        source: Qt.resolvedUrl("fonts/Rye/Rye-Regular.ttf")
+    }
+
+    header: ColumnLayout {
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        Label {
+            id: titleLabel
+            text: section.sectionName
+            font.family: ryeFont.font.family
+            font.pixelSize: 18
+            color: palette.accent
+            Layout.fillWidth: true
+        }
+        Rectangle {
+            height: 2
+            color: palette.accent
+            Layout.fillWidth: true
+        }
+    }
+
+    ColumnLayout {
+        id: lineItems
+        spacing: 10
+
+        anchors {
+            fill: parent
+            topMargin: 10
+        }
+
+    }
+}
