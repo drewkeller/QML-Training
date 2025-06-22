@@ -22,6 +22,7 @@ qt_add_qml_module(appIntroToQtQuickControls
     QML_FILES LineItem.qml
     RESOURCES fonts/Rye/Rye-Regular.ttf
     RESOURCES fonts/RobotoSlab/RobotoSlab-Regular.ttf
+    RESOURCES images/smoke.jpg
     # TODO: add the resources you want to use
     # some are provided already in the images and fonts folders
 )

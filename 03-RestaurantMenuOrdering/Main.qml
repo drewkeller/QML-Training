@@ -50,6 +50,12 @@ ApplicationWindow {
         windowText: "#4c2719" // Caput mortum
     }
 
+    background: Image {
+        source: Qt.resolvedUrl("images/smoke.jpg")
+        fillMode: Image.PreserveAspectCrop
+        opacity: 0.25
+    }
+
     font.family: robotoFont.font.family
     font.pixelSize: 14
     palette: westernPalette
@@ -64,6 +70,17 @@ ApplicationWindow {
             font.bold: true
             anchors.centerIn: parent
         }
+
+        background: null
+    }
+
+    component MenuContentPane: Pane {
+
+        background: Rectangle {
+            color: palette.window
+            opacity: 0.5
+        }
+
     }
 
     Pane {
@@ -74,13 +91,14 @@ ApplicationWindow {
 
         background: Rectangle {
             color: westernPalette.midlight
+            opacity: 0.5
         }
 
         RowLayout {
             anchors.fill: parent
             spacing: 10
 
-            Pane {
+            MenuContentPane {
                 id: column1
                 implicitWidth: window / 2
                 Layout.fillHeight: true
@@ -115,8 +133,8 @@ ApplicationWindow {
                                 price: 7.00
                                 Layout.fillWidth: true
                             },
-                            // filler
-                            Rectangle {
+                            LineItem {
+                                isFiller: true
                                 Layout.fillHeight: true
                             }
                         ]
@@ -158,8 +176,8 @@ ApplicationWindow {
                                 price: 12.00
                                 Layout.fillWidth: true
                             },
-                            // filler
-                            Rectangle {
+                            LineItem {
+                                isFiller: true
                                 Layout.fillHeight: true
                             }
                         ]
@@ -172,7 +190,7 @@ ApplicationWindow {
                 }
             }
 
-            Pane {
+            MenuContentPane {
                 Layout.fillHeight: true
                 implicitWidth: window / 2
 
@@ -201,8 +219,8 @@ ApplicationWindow {
                                 price: 5.00
                                 Layout.fillWidth: true
                             },
-                            // filler
-                            Rectangle {
+                            LineItem {
+                                isFiller: true
                                 Layout.fillHeight: true
                             }
 
@@ -230,26 +248,33 @@ ApplicationWindow {
 
         padding: 8
 
+        background: Rectangle {
+            opacity: 0.5
+        }
+
         RowLayout {
             spacing: 10
             anchors.fill: parent
 
-            Pane {
+            Page {
                 font.pixelSize: 20
                 Layout.fillHeight: true
                 Layout.fillWidth: true
+                background: null
 
                 Label {
                     id: totalLabel
                     text: "Total: "
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
+                    background: null
                 }
                 Label {
                     id: totalText
                     text: "$TODO"
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
+                    background: null
                 }
             }
 

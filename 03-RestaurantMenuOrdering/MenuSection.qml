@@ -15,6 +15,8 @@ Page {
         source: Qt.resolvedUrl("fonts/Rye/Rye-Regular.ttf")
     }
 
+    background: null
+
     header: ColumnLayout {
         anchors.top: parent.top
         anchors.left: parent.left
@@ -26,6 +28,7 @@ Page {
             font.pixelSize: 18
             color: palette.accent
             Layout.fillWidth: true
+            background: null
         }
         Rectangle {
             height: 2

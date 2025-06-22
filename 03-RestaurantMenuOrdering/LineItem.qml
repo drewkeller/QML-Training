@@ -7,6 +7,7 @@ Page {
 
     property string text;
     property real price;
+    background: null
 
     RowLayout {
 
@@ -21,6 +22,7 @@ Page {
                 id: itemText
                 text: item.text
                 Layout.fillWidth: true
+                background: null
             }
 
             Label {
@@ -30,12 +32,14 @@ Page {
                 color: palette.mid
                 horizontalAlignment: Text.AlignRight
                 Layout.fillWidth: true
+                background: null
             }
         }
 
         SpinBox {
             id: quantity
             Layout.fillHeight: true
+            visible: !isFiller
         }
     }
 }
