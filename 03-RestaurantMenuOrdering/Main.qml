@@ -27,7 +27,7 @@ ApplicationWindow {
     width: 640
     height: 800
     visible: true
-    title: qsTr("The Smokehouse")
+    title: qsTr("The Smokehouse App")
 
     FontLoader {
         id: ryeFont
@@ -45,7 +45,7 @@ ApplicationWindow {
         dark: "#4C2719"  // Caput mortum
         accent: "#3E4224" // Drab dark brown
         midlight: "#FFBE5C" // Hunyadi yellow
-        mid: "#663C00" // Sepia
+        mid: "#C26847" // Brown sugar
         window: "#FFD699" // Sunset
         windowText: "#4c2719" // Caput mortum
     }
@@ -58,7 +58,7 @@ ApplicationWindow {
         padding: 10
 
         Label {
-            text: qsTr("The Smokehouse Menu")
+            text: qsTr("The Smokehouse - Menu")
             font.family: ryeFont.font.family
             font.pixelSize: 24
             font.bold: true
@@ -84,20 +84,89 @@ ApplicationWindow {
                 id: column1
                 implicitWidth: window / 2
                 Layout.fillHeight: true
-                //Layout.alignment: Qt.AlignTop | Qt.AlignHCenter
 
                 ColumnLayout {
                     anchors.fill: parent
+                    spacing: 30
 
                     MenuSection {
                         id: appetizersSection
                         sectionName: qsTr("Appetizers")
-                        Layout.fillHeight: true
+                        Layout.fillWidth: true
+
+                        lineItems: [
+                            LineItem {
+                                text: "Fried Okra"
+                                price: 4.00
+                                Layout.fillWidth: true
+                            },
+                            LineItem {
+                                text: "Onion Rings"
+                                price: 6.00
+                                Layout.fillWidth: true
+                            },
+                            LineItem {
+                                text: "BBQ Wings"
+                                price: 7.00
+                                Layout.fillWidth: true
+                            },
+                            LineItem {
+                                text: "Bugs On A Log Celery"
+                                price: 7.00
+                                Layout.fillWidth: true
+                            },
+                            // filler
+                            Rectangle {
+                                Layout.fillHeight: true
+                            }
+                        ]
                     }
 
                     MenuSection {
                         id: meatSection
                         sectionName: qsTr("Meats")
+                        Layout.fillWidth: true
+
+                        lineItems: [
+                            LineItem {
+                                text: "Beef Brisket"
+                                price: 18.00
+                                Layout.fillWidth: true
+                            },
+                            LineItem {
+                                text: "Beef Ribs"
+                                price: 16.00
+                                Layout.fillWidth: true
+                            },
+                            LineItem {
+                                text: "Pork Butt"
+                                price: 17.00
+                                Layout.fillWidth: true
+                            },
+                            LineItem {
+                                text: "Pork Baby Back Ribs"
+                                price: 16.00
+                                Layout.fillWidth: true
+                            },
+                            LineItem {
+                                text: "Pork Spare Ribs"
+                                price: 15.00
+                                Layout.fillWidth: true
+                            },
+                            LineItem {
+                                text: "Sausage"
+                                price: 12.00
+                                Layout.fillWidth: true
+                            },
+                            // filler
+                            Rectangle {
+                                Layout.fillHeight: true
+                            }
+                        ]
+                    }
+
+                    // filler
+                    Rectangle {
                         Layout.fillHeight: true
                     }
                 }
@@ -109,41 +178,47 @@ ApplicationWindow {
 
                 ColumnLayout {
                     anchors.fill: parent
-                    spacing: 10
+                    spacing: 30
 
                     MenuSection {
                         id: sidesSection
                         sectionName: qsTr("Sides")
                         Layout.fillWidth: true
-                        Layout.fillHeight: true
 
                         lineItems: [
                             LineItem {
-                                text: "Potato Salad"
-                                price: 5.00
-                                background: Rectangle {
-                                    color: "green"
-                                }
+                                text: "Baked Beans"
+                                price: 6.00
                                 Layout.fillWidth: true
-                                Layout.alignment: Qt.AlignTop | Qt.AlignHCenter
+                            },
+                            LineItem {
+                                text: "Potato Salad"
+                                price: 6.00
+                                Layout.fillWidth: true
+                            },
+                            LineItem {
+                                text: "Collard Greens"
+                                price: 5.00
+                                Layout.fillWidth: true
+                            },
+                            // filler
+                            Rectangle {
+                                Layout.fillHeight: true
                             }
+
                         ]
-                        // LineItem {
-                        //     text: "Potato Salad"
-                        //     price: 5.00
-                        //     Layout.alignment: Qt.AlignTop | Qt.AlignHCenter
-                        //     Layout.fillWidth: true
-                        //     Layout.fillHeight: true
-                        // }
                     }
 
                     MenuSection {
                         id: optionsSection
                         sectionName: qsTr("Options")
                         Layout.fillWidth: true
-                        Layout.fillHeight: true
                     }
 
+                    // filler
+                    Rectangle {
+                        Layout.fillHeight: true
+                    }
                 }
             }
 
