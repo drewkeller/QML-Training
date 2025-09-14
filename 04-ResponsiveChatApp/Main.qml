@@ -5,8 +5,8 @@ import QtQuick.Layouts
 ApplicationWindow {
     id: window
 
-    width: 300
-    height: 500
+    width: 400
+    height: 400
     visible: true
     title: qsTr("Chat App")
 
@@ -36,17 +36,27 @@ ApplicationWindow {
 
     */
 
-    component Friend: Label {
+    component Friend: Rectangle {
         id: friend
         required property string friendName
+        property bool isSelected;
 
         Layout.alignment: Qt.AlignTop
         Layout.preferredWidth: parent.width
         Layout.preferredHeight: 40
 
-        text: `${friendName}`
-        padding: 10
-        background: Rectangle { color: "lightgray" }
+        border.color: isSelected ? "black" : "white"
+        border.width: 2
+
+        Label {
+            anchors.centerIn: parent
+            width: parent.width - 4
+            height: parent.height - 4
+            padding: 10
+            text: `${friendName}`
+            font.bold: isSelected
+            background: Rectangle { color: "lightgray" }
+        }
     }
 
     component ChatMessage: Label {
@@ -56,7 +66,6 @@ ApplicationWindow {
 
         Layout.fillWidth: true
         Layout.alignment: Qt.AlignTop | (isMine ? Qt.AlignRight : Qt.AlignLeft)
-        //Layout.alignment: Qt.AlignTop | Qt.AlignLeft
         Layout.preferredWidth: parent.width * 0.85
         //Layout.preferredHeight: messageText.implicitHeight
 
@@ -82,8 +91,23 @@ ApplicationWindow {
             Layout.minimumWidth: 25
             Layout.maximumWidth: 100
 
-            Friend { friendName: "Fred" }
-            Friend { friendName: "Bob" }
+            Label {
+                id: friendsTitleLabel
+
+                Layout.alignment: Qt.AlignTop
+                Layout.preferredWidth: parent.width
+                Layout.preferredHeight: 40
+                padding: 10
+
+                text: "Friends"
+                font.bold: true
+                color: "gray"
+                background: Rectangle { color: "black" }
+            }
+
+            Friend { friendName: "Bob"; isSelected: true }
+            Friend { friendName: "Alice" }
+            Friend { friendName: "John" }
         }
 
         // chat area
@@ -100,32 +124,19 @@ ApplicationWindow {
                 anchors.fill: parent
                 anchors.margins: 10
 
-                Label {
-                    id: chatInfo
-                    Layout.fillWidth: true
-                    Layout.margins: 20
-                    Layout.alignment: Qt.AlignTop | Qt.AlignVCenter
-
-                    text: "Bob"
-                    color: "gray"
-                    font.bold: true
-                    background: Rectangle { color: "black" }
-                    topInset: -1 * Layout.margins
-                    bottomInset: -1 * Layout.margins
-                    leftInset: -1 * Layout.margins
-                    rightInset: -1 * Layout.margins
-                }
-
                 // chat messages
-                // Flickable {
-                //     id: chatFrame
+                Flickable {
+                    id: chatFrame
+                    Layout.alignment: Qt.AlignTop | Qt.AlignLeft
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    flickableDirection: Flickable.VerticalFlick
+                    clip: true
 
                     ColumnLayout {
+                        width: parent.width
+                        spacing: 5
                         Layout.alignment: Qt.AlignTop | Qt.AlignLeft
-                        //anchors.fill: parent
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        //spacing: 5
                         ChatMessage { isMine: false; message: "Hi Mike!" }
                         ChatMessage { isMine: true;  message: "hey Bob, how's it going? It's been a while!" }
                         ChatMessage { isMine: false; message: "Great, thanks! Want to go out for a steak?" }
@@ -133,16 +144,21 @@ ApplicationWindow {
                         ChatMessage { isMine: false; message: "The Red Meat Shack at 7pm?" }
                         ChatMessage { isMine: true;  message: "Done! Medium well :)" }
                     }
-                //}
+                }
 
-                // Send message area
+                // "Send message" area
                 ColumnLayout {
                     Layout.fillWidth: true
                     Layout.alignment: Qt.AlignBottom
 
                     TextArea {
                         Layout.fillWidth: true
+                        Layout.preferredHeight: 50
+                        Layout.minimumHeight: 20
+                        Layout.maximumHeight: 100
                         text: "Enter message"
+                        wrapMode: Text.WordWrap
+                        background: Rectangle { color: "white" }
                     }
 
                     Button {
