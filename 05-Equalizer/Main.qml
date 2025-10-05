@@ -7,13 +7,13 @@ Window {
     id: app
 
     width: 640
-    height: 480
+    height: 210
     visible: true
     title: qsTr("ModelViewDelegate")
     color: "black"
 
-    property int numBars: 10
-    property int barHeight: 50;
+    property int numBars: 30
+    property int barHeight: 25;
 
     /*
 
@@ -44,8 +44,10 @@ Window {
 
     component LedElement : Rectangle {
         id: element
-        width: 10; height: 3
-        color: "green"
+        implicitWidth: 10;
+        implicitHeight: 3
+
+        color: idleColor
 
         required property int index
         required property double threshold
@@ -58,10 +60,9 @@ Window {
         }
     }
 
-    component LedBar : Column {
+    component LedBar : ColumnLayout {
         id: bar
 
-        padding: 0
         spacing: 2
 
         required property double volume
@@ -70,8 +71,11 @@ Window {
             id: repeater
             model: app.barHeight
             LedElement {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+
                 threshold: (app.barHeight - index) / app.barHeight
-                idleColor: "gray"
+                idleColor: "#333333"
                 activeColor: threshold <= 0.7 ? "green" : threshold < 0.9 ? "yellow" : "red"
                 volume: { bar.volume }
             }
@@ -85,6 +89,8 @@ Window {
         spacing: 3
 
         delegate: LedBar {
+            width: (ListView.view.width - (bars.spacing * (bars.count - 1))) / bars.count
+            height: ListView.view.height
         }
     }
 
@@ -95,7 +101,7 @@ Window {
 
     Equalizer {
         id: equalizer
-        anchors { fill: parent }
+        anchors { fill: parent; margins: 10 }
         model: volumeDataModel
     }
 }
