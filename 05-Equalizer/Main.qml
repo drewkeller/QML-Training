@@ -78,19 +78,24 @@ Window {
         }
     }
 
-    Row {
+    component Equalizer : ListView {
         id: bars
-        anchors { fill: parent }
 
-        padding: 10
+        orientation: ListView.Horizontal
         spacing: 3
 
-        Repeater {
-            id: frequencyBar
-            model: app.numBars
-            LedBar {
-                volume: 0.9
-            }
+        delegate: LedBar {
         }
+    }
+
+    VolumeDataModel {
+        id: volumeDataModel
+        numBars: app.numBars
+    }
+
+    Equalizer {
+        id: equalizer
+        anchors { fill: parent }
+        model: volumeDataModel
     }
 }
