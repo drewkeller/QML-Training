@@ -56,7 +56,18 @@ Window {
         required property string activeColor
 
         onVolumeChanged: {
-            color = volume >= threshold ? activeColor : idleColor;
+            color = activeColor
+        }
+
+        // transition added from example code, with slow easing to view the effect
+        opacity: volume > threshold ? 1 : 0
+        Behavior on opacity {
+            OpacityAnimator {
+                from: 1
+                to: 0
+                duration: 500
+                easing.type: Easing.InOutSine
+            }
         }
     }
 
