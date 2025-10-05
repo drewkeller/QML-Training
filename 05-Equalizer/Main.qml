@@ -4,10 +4,16 @@ import QtQuick.Layouts
 import QtQuick.Window
 
 Window {
+    id: app
+
     width: 640
     height: 480
     visible: true
     title: qsTr("ModelViewDelegate")
+    color: "black"
+
+    property int numBars: 10
+    property int barHeight: 50;
 
     /*
 
@@ -36,4 +42,55 @@ Window {
 
     */
 
+    component LedElement : Rectangle {
+        id: element
+        width: 10; height: 3
+        color: "green"
+
+        required property int index
+        required property double threshold
+        property double volume
+        required property string idleColor
+        required property string activeColor
+
+        onVolumeChanged: {
+            color = volume >= threshold ? activeColor : idleColor;
+        }
+    }
+
+    component LedBar : Column {
+        id: bar
+
+        padding: 0
+        spacing: 2
+
+        required property double volume
+
+        Repeater {
+            id: repeater
+            model: app.barHeight
+            LedElement {
+                threshold: (app.barHeight - index) / app.barHeight
+                idleColor: "gray"
+                activeColor: threshold <= 0.7 ? "green" : threshold < 0.9 ? "yellow" : "red"
+                volume: { bar.volume }
+            }
+        }
+    }
+
+    Row {
+        id: bars
+        anchors { fill: parent }
+
+        padding: 10
+        spacing: 3
+
+        Repeater {
+            id: frequencyBar
+            model: app.numBars
+            LedBar {
+                volume: 0.9
+            }
+        }
+    }
 }
