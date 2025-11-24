@@ -10,8 +10,9 @@ class Chapter : public QObject
     QML_ELEMENT
 
     // REQUIRED properties behave the same way as QML required properties when used in QML
-    Q_PROPERTY(QString title READ title WRITE setTitle NOTIFY titleChanged REQUIRED)
-    Q_PROPERTY(QString text READ text WRITE setText NOTIFY textChanged REQUIRED)
+    // add FINAL to prevents overrides/shadowing
+    Q_PROPERTY(QString title READ title WRITE setTitle NOTIFY titleChanged REQUIRED FINAL)
+    Q_PROPERTY(QString text READ text WRITE setText NOTIFY textChanged REQUIRED FINAL)
 
 public:
     explicit Chapter(QObject *parent = nullptr);

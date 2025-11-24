@@ -5,10 +5,12 @@ import QtQuick
 QtObject {
     property bool darkMode: true
 
-    readonly property var foreground: darkMode ? "white" : "black"
-    readonly property var background: darkMode ? "black" : "white"
+    // replace "var" with explicit type
+    readonly property color foreground: darkMode ? "white" : "black"
+    readonly property color background: darkMode ? "black" : "white"
 
-    function updateBodyPixelSize(pixelSize) {
+    // add type declarations
+    function updateBodyPixelSize(pixelSize: int): void {
         body.pixelSize = pixelSize
     }
 

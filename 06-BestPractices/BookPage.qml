@@ -1,18 +1,26 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 
 Page {
     id: root
 
+    // Add properties and use the built-in "modelData" and "index"
+    required property Chapter modelData
+    required property int index
+
+    // Add objectName numbered by index so tools and C++ code can find all the instances in the list
+    objectName: `Page ${root.index + 1}`
+
     padding: 8
 
     header: Label {
-        id: chapterTitle
+        // remove unused id
 
         leftPadding: 8
 
         font: Theme.heading1
-        text: qsTr("Chapter ") + (index + 1) + ": " + model.title
+        // fix unqualified properties and use interpolated string
+        text: `Chapter ${root.index + 1}: ${root.modelData.title}`
     }
 
     Flickable {
@@ -27,17 +35,16 @@ Page {
             id: pageContent
 
             font: Theme.body
-            text: model.text
-            width: parent.width
-            // You may notice the wrapping doesn't work!
-            // This is because "parent" here is not actually
-            // the Flickable! See Flickable's docs for details.
+            // explicitly qualify and call out the modelData
+            text: root.modelData.text
+            // flickable is the parent (the visual parent might be different)
+            width: flickable.width
             wrapMode: Label.Wrap
         }
     }
 
     background: Rectangle {
-        id: background
+        // the id is not used
 
         color: Theme.background
     }

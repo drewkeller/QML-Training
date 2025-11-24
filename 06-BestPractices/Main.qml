@@ -1,5 +1,5 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic // specify compile time style
 import QtQuick.Layouts
 
 ApplicationWindow {
@@ -114,11 +114,20 @@ ApplicationWindow {
         SettingsButton {
             id: settingsButton
 
+            // add object name for tooling
+            objectName: "settingsButton"
+
             Layout.leftMargin: 8
+
+            // move the handler to the button instance
+            onClicked: drawer.opened ? drawer.close() : drawer.open()
         }
 
         Label {
             id: bookTitle
+
+            // add object name for tooling (various places in this file)
+            objectName: "bookTitle"
 
             font: Theme.title
             text: greatNightIn.title
@@ -128,10 +137,14 @@ ApplicationWindow {
 
         FontSizeSlider {
             id: fontSizeSlider
+
+            objectName: "fontSizeSlider"
         }
 
         DarkModeSwitch {
             id: darkModeSwitch
+
+            objectName: "darkModeSwitch"
 
             Layout.rightMargin: 8
         }
@@ -141,6 +154,8 @@ ApplicationWindow {
 
         Button {
             id: previousButton
+
+            objectName: "previousButton"
 
             enabled: swipeView.currentIndex > 0
             flat: true
@@ -154,6 +169,8 @@ ApplicationWindow {
         PageIndicator {
             id: pageIndicator
 
+            objectName: "pageIndicator"
+
             count: swipeView.count
             currentIndex: swipeView.currentIndex
 
@@ -162,6 +179,8 @@ ApplicationWindow {
 
         Button {
             id: nextButton
+
+            objectName: "nextButton"
 
             enabled: swipeView.currentIndex < swipeView.count - 1
             flat: true
@@ -179,10 +198,14 @@ ApplicationWindow {
 
     GreatNightIn {
         id: greatNightIn
+
+        objectName: "greatNightIn"
     }
 
     SwipeView {
         id: swipeView
+
+        objectName: "swipeView"
 
         currentIndex: 0
 
@@ -198,29 +221,31 @@ ApplicationWindow {
         }
     }
 
-    Component.onCompleted: updateDrawerDimensions()
-    onHeightChanged: updateDrawerDimensions()
-    onWidthChanged: updateDrawerDimensions()
-
-    function updateDrawerDimensions() {
-        drawer.y = header.height
-        drawer.width = width * 0.3
-        drawer.height = height - footer.height - header.height
-    }
-
     Drawer {
         id: drawer
 
+        objectName: "drawer"
+
+        // Use bindings instead of assigning in handler and use fully qualified references
+        y: window.header.height
+        width: swipeView.width * 0.3
+        height: swipeView.height - window.footer.height - window.header.height
+
         ColumnLayout {
-            anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.topMargin: 8
-            anchors.leftMargin: 8
-            anchors.rightMargin: 8
+            // use group notation
+            anchors {
+                top: parent.top
+                left: parent.left
+                right: parent.right
+                topMargin: 8
+                leftMargin: 8
+                rightMargin: 8
+            }
 
             Label {
                 id: settingsLabel
+
+                objectName: "settingsLabel"
 
                 font: Theme.heading1
                 text: qsTr("Settings")
@@ -229,21 +254,29 @@ ApplicationWindow {
             Label {
                 id: fontSizeLabel
 
+                objectName: "fontSizeLabel"
+
                 text: qsTr("Font Size")
             }
 
             FontSizeSlider {
                 id: fontSizeSlider2
+
+                objectName: "fontSizeSlider2"
             }
 
             Label {
                 id: darkModeLabel
+
+                objectName: "darkModeLabel"
 
                 text: qsTr("Dark Mode")
             }
 
             DarkModeSwitch {
                 id: darkModeSwitch2
+
+                objectName: "darkModeSwitch2"
             }
         }
     }

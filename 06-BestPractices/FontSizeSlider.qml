@@ -1,15 +1,18 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
 RowLayout {
+    id: root
+
     spacing: 0
 
     property string sampleLetter: "A"
 
     Label {
         font.pixelSize: bodyFontSlider.from
-        text: sampleLetter
+        // use qualified access
+        text: root.sampleLetter
     }
 
     Slider {
@@ -25,7 +28,10 @@ RowLayout {
         Connections {
             target: bodyFontSlider
 
-            onValueChanged: {
+            // use function instead of signal handler
+            // The use of signal handlers seems to be normal in other places, but deprecated
+            // in Connections. See https://doc.qt.io/qt-6/qml-qtqml-connections.html
+            function onValueChanged() {
                 Theme.updateBodyPixelSize(bodyFontSlider.value)
             }
         }
@@ -33,6 +39,7 @@ RowLayout {
 
     Label {
         font.pixelSize: bodyFontSlider.to
-        text: sampleLetter
+        // use qualified access
+        text: root.sampleLetter
     }
 }
