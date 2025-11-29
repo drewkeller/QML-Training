@@ -14,18 +14,36 @@ Rectangle {
 
     implicitHeight: image.height * scale + 4
     implicitWidth: image.width * scale + 4
-    color: "yellow"
+    color: root.appColor
 
     Behavior on scale {
+        NumberAnimation {
+            easing.type: Easing.InOutBounce
+        }
+    }
+
+    opacity: hoverHandler.hovered ? 1 : 0.5
+    Behavior on opacity {
         NumberAnimation {
             easing.type: Easing.InOutQuad
         }
     }
 
+    Image {
+        id: image
+        anchors.centerIn: parent
+        width: 48
+        height: 48
+        scale: root.scale
+    }
+
     Label {
         id: name
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: image.top
+        anchors {
+            horizontalCenter: parent.horizontalCenter
+            bottom: parent.top
+            bottomMargin: 16
+        }
         padding: 6
         scale: root.scale
         color: "white"
@@ -37,21 +55,6 @@ Rectangle {
             color: "gray"
             radius: 8
         }
-    }
-
-    // icon with colored background
-    Rectangle {
-        color: root.appColor
-        anchors.fill: image
-        scale: root.scale
-    }
-    Image {
-        id: image
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom
-        width: 48
-        height: 48
-        scale: root.scale
     }
 
     HoverHandler {
