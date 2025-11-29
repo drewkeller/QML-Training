@@ -1,10 +1,20 @@
 import QtQuick
+import QtQuick.Controls.Basic
+import QtQuick.Layouts
 
-Window {
+ApplicationWindow {
+    id: rootWindow
+
     width: 640
     height: 480
     visible: true
     title: qsTr("FluidAnimations")
+
+    Item {
+        id: constants
+        readonly property int iconSize: 48
+        readonly property int barHeight: 100
+    }
 
     /* Requirements Summary
         Create a desktop launcher bar with icons representing
@@ -22,4 +32,36 @@ Window {
         Use Transitions and AnchorChanges to animate properties
         between the state changes.
     */
+
+    background: Image {
+        anchors.fill: parent
+        source: Qt.resolvedUrl("images/wallpaper.jpg")
+    }
+
+    // Launcher bar
+    Rectangle {
+        anchors.bottom: parent.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        color: "black"
+        width: parent.width
+        height: constants.barHeight
+
+        AppModel { id: appModel }
+
+        RowLayout {
+            anchors.bottom: parent.bottom
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.topMargin: 10
+            spacing: 24
+
+            Repeater {
+                model: appModel
+
+                LauncherIcon {
+
+                }
+            }
+        }
+    }
+
 }

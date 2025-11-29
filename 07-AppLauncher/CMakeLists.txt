@@ -26,6 +26,7 @@ qt_add_qml_module(appFluidAnimations
         images/table.svg
         images/terminal.svg
         images/wallpaper.jpg
+        QML_FILES LauncherIcon.qml
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
