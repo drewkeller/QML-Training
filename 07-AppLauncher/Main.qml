@@ -13,7 +13,7 @@ ApplicationWindow {
     Item {
         id: constants
         readonly property int iconSize: 48
-        readonly property int barHeight: 100
+        readonly property int barHeight: 120
     }
 
     /* Requirements Summary
@@ -40,9 +40,10 @@ ApplicationWindow {
 
     // Launcher bar
     Rectangle {
+        id: launcherBar
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
-        color: "black"
+        color: "transparent"
         width: parent.width
         height: constants.barHeight
 
@@ -52,16 +53,22 @@ ApplicationWindow {
             anchors.bottom: parent.bottom
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.topMargin: 10
+            anchors.bottomMargin: 10
             spacing: 24
 
             Repeater {
                 model: appModel
 
                 LauncherIcon {
-
+                    Layout.alignment: Qt.AlignBottom
                 }
             }
         }
+    }
+    Rectangle {
+        anchors.fill: launcherBar
+        color: "black"
+        opacity: 0.2
     }
 
 }
