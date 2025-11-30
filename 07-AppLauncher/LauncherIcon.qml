@@ -10,6 +10,8 @@ Rectangle {
 
     property real scale: hoverHandler.hovered ? 1.5 : 1
 
+    signal clicked
+
     onAppIconChanged: image.source = Qt.resolvedUrl(root.appIcon);
 
     implicitHeight: image.height * scale + 4
@@ -59,5 +61,9 @@ Rectangle {
 
     HoverHandler {
         id: hoverHandler
+    }
+
+    TapHandler {
+        onTapped: root.clicked()
     }
 }
