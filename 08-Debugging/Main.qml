@@ -144,7 +144,7 @@ Window {
         required property string sourceBaseName
         property bool checked
 
-        property string fileName: `assets/${sourceBaseName}${checked ? "Checked" : ""}.png`
+        property string fileName: `assets/${sourceBaseName}${checked ? "-Checked" : ""}.png`
         source: fileName
     }
 
