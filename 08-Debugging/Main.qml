@@ -249,13 +249,13 @@ Window {
                 }
 
                 const startAngle = -140
-                const endAngle = 90
+                const endAngle = 140
 
                 const yy = dial.height / 2.0 - centroid.position.y
                 const xx = centroid.position.x - dial.width / 2.0
 
                 const radianAngle = Math.atan2(yy, xx)
-                let newAngle = (-radianAngle / Math.PI * 180) + 90
+                let newAngle = (radianAngle / Math.PI * 180) + 90
 
                 newAngle = ((newAngle - dial.angle + 180) % 360) + dial.angle - 180
 
